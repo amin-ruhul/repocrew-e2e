@@ -1,0 +1,24 @@
+name: fix
+description: Implement, test, and review an issue fix, then open a draft PR.
+trigger:
+  command: true
+  contexts:
+    - issue
+  events: []
+workspace: branch
+steps:
+  - id: code
+    type: agent
+    agent: coder
+  - id: test
+    type: agent
+    agent: tester
+  - id: review
+    type: agent
+    agent: reviewer
+    on_verdict:
+      changes_requested:
+        goto: code
+        max_rounds: 3
+  - id: publish
+    type: open_pr
