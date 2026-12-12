@@ -64,7 +64,7 @@ jobs:
           permission-issues: write
           permission-pull-requests: write
           private-key: ${{ secrets.REPOCREW_APP_PRIVATE_KEY }}
-      - uses: amin-ruhul/repocrew/packages/action@v1
+      - uses: amin-ruhul/repocrew/packages/action@6e70f06de3b7238dcc6217a46c3f79953404c81e
         env:
           MOCK_SCRIPT: ${{ github.workspace }}/.github/repocrew/e2e-mock.json
         with:
