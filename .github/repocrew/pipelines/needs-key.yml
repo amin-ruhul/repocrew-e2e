@@ -1,0 +1,9 @@
+name: needs-key
+description: Show the message when the Claude secret is missing.
+trigger:
+  contexts:
+    - issue
+workspace: readonly
+steps:
+  - id: check
+    agent: needs-key

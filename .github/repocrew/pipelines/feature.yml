@@ -1,0 +1,41 @@
+name: feature
+description: Plan a feature, wait for approval, then implement and review it.
+trigger:
+  command: true
+  contexts:
+    - issue
+  events: []
+workspace: branch
+steps:
+  - id: plan
+    type: agent
+    agent: planner
+  - id: share-plan
+    type: comment
+    template: |
+      ### Proposed plan
+
+      {{steps.plan.summary}}
+  - id: approve-plan
+    type: approval
+    message: Review the plan, then reply `{{trigger_prefix}} approve` or
+      `{{trigger_prefix}} reject` with a reason.
+  - id: code
+    type: agent
+    agent: coder
+    input: |
+      Follow the approved plan.
+
+      {{steps.plan.summary}}
+  - id: test
+    type: agent
+    agent: tester
+  - id: review
+    type: agent
+    agent: reviewer
+    on_verdict:
+      changes_requested:
+        goto: code
+        max_rounds: 3
+  - id: publish
+    type: open_pr

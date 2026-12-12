@@ -1,0 +1,48 @@
+{
+  "coder": [
+    {
+      "finalText": "```json\n{\"summary\":\"Updated the example greeting.\"}\n```",
+      "edits": { "greeting.txt": "Hello from RepoCrew!\n" }
+    }
+  ],
+  "tester": [
+    {
+      "finalText": "```json\n{\"summary\":\"The example check passed.\",\"verdict\":\"approve\"}\n```"
+    }
+  ],
+  "reviewer": [
+    {
+      "finalText": "```json\n{\"summary\":\"The change matches the issue.\",\"verdict\":\"approve\"}\n```"
+    }
+  ],
+  "triage": [
+    {
+      "finalText": "```json\n{\"summary\":\"This is a small bug. Next, add a greeting file and a check.\",\"labels\":[\"bug\"],\"priority\":\"low\"}\n```"
+    }
+  ],
+  "pr-reviewer": [
+    {
+      "finalText": "```json\n{\"summary\":\"No blocking issues in the diff.\",\"verdict\":\"approve\",\"comments\":[]}\n```"
+    }
+  ],
+  "reviewer-a": [
+    {
+      "finalText": "```json\n{\"summary\":\"Behavior matches the issue.\",\"verdict\":\"approve\",\"comments\":[]}\n```"
+    }
+  ],
+  "reviewer-b": [
+    {
+      "finalText": "```json\n{\"summary\":\"The change is small and readable.\",\"verdict\":\"approve\",\"comments\":[]}\n```"
+    }
+  ],
+  "judge": [
+    {
+      "finalText": "```json\n{\"summary\":\"Both reviews approve the change.\",\"verdict\":\"approve\",\"comments\":[]}\n```"
+    }
+  ],
+  "planner": [
+    {
+      "finalText": "```json\n{\"summary\":\"Add greeting.txt with a short hello line. No other files need to change.\"}\n```"
+    }
+  ]
+}
